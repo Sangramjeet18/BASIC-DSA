@@ -271,7 +271,7 @@ int main() {
     cout << maxProfit;
     return 0;
 }
-    */
+    
 #include<vector>
 #include<algorithm>
 int main(){
@@ -282,6 +282,7 @@ int main(){
     for(int i=0;i<n;i++){
         cin>>arr[i];
 
+        
     }
     int minprice=arr[0];
     int maxprofit=0;
@@ -294,3 +295,34 @@ int main(){
     cout<<maxprofit;
     return 0;
 }   
+    */
+#include<iostream>
+using namespace std;
+int main(){
+    int n;
+    cout<<"ENTER ARRAY:"<<endl;
+    cin>>n;
+    int arr[n];
+    for(int i=0; i<n;i++){
+        cin>>arr[i];
+    }
+    for(int i=0; i<n;i++){
+        cout<<arr[i]<<"\t";
+    }
+   int j=0;
+    for(int i=0;i<n;i++){
+        
+            if(arr[i]!=0){
+                swap(arr[i],arr[j]);
+                j++;
+            }
+        
+    }
+    cout<<"\n"<<endl;
+    cout<<"MOVE ZERO TO THE LAST:-"<<endl;
+     for(int i=0; i<n;i++){
+        cout<<arr[i]<<"\t";
+    }
+    return 0;
+
+}
