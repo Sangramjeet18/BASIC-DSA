@@ -325,7 +325,7 @@ int main(){
     }
     return 0;
 
-}*/
+}
     
 int main(){
     int n;
@@ -354,5 +354,32 @@ int main(){
     return 0;
 
     }
-    
+    */
+
+int main(){
+    int n;
+    cout<<"SAY ARRAY SIZE"<<endl;
+    cin>>n;
+    int arr[n];
+    cout<<"ENETR ELEMENTS:-"<<endl;
+    for(int i=0;i<n;i++){
+        cin>>arr[i];
+    }
+    for(int i=0;i<n;i++){
+        cout<<arr[i]<<"\t";
+    }
+    int p;
+    cout<<"\n"<<endl;
+    cout<<"ENTER ELEMENT TOO FIND:"<<endl;
+    cin>>p;
+    for(int i=0;i<n;i++){
+        for(int j=i+1;j<n;j++){
+        if(arr[i]+arr[j]==p){
+            cout<<arr[j]<<"+"<<arr[i]<<"="<<p<<endl;
+            }
+        }
+
+    }
+    return 0;
+}    
   
