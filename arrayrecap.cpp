@@ -295,7 +295,7 @@ int main(){
     cout<<maxprofit;
     return 0;
 }   
-    */
+    
 #include<iostream>
 using namespace std;
 int main(){
@@ -325,4 +325,34 @@ int main(){
     }
     return 0;
 
-}
+}*/
+    
+int main(){
+    int n;
+    cout<<"ENTER ARRAY:"<<endl;
+    cin>>n;
+    int arr[n];
+    for(int i=0; i<n;i++){
+        cin>>arr[i];
+    }
+    for(int i=0; i<n;i++){
+        cout<<arr[i]<<"\t";
+    }
+    int j=0;
+
+    for(int i=1;i<n;i++){
+       if(arr[j]!=arr[i]){
+         j++;
+         arr[j]=arr[i];
+       }
+           
+        }
+        cout<<"LET'S see:-"<<endl;
+        for(int i=0; i<=j;i++){
+        cout<<arr[i]<<"\t";
+    }
+    return 0;
+
+    }
+    
+  
