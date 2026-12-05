@@ -253,7 +253,7 @@ int main(){
     return 0;
 
 }
-*/
+
 // PARAMETERIZED CONSTRUCTOR
 
 
@@ -332,3 +332,39 @@ e[highest].display();
     return 0;
 }
 
+*/
+// COPY CONSTRUCTOR
+class BankAccount{
+private:
+    double accountNumber;
+    string holdername;
+    float balance;
+public:
+    BankAccount(double accN, string name, float b){
+        accountNumber=accN;
+        holdername=name;
+        balance=b;
+    }    
+    BankAccount(const BankAccount &ba){
+         accountNumber=ba.accountNumber;
+         holdername=ba.holdername;
+         balance=ba.balance;
+    }
+    void display(){
+        cout<<"ACCOUNTNUMBER:"<<accountNumber<<endl;
+        cout<<"NAME:"<<holdername;
+        cout<<"BALANCE:"<<balance;
+
+    }
+};
+int main(){
+    BankAccount b1(10021,"SC",10000);
+    BankAccount b2=b1;
+    cout<<"ORIGINAL:"<<endl;
+    b1.display();
+    cout<<"\n"<<endl;
+    cout<<"COPIED:"<<endl;
+    b2.display();
+    return 0;
+
+}
