@@ -216,7 +216,7 @@ int main() {
 
     return 0;
 }
-    */
+    
 class b;
 class a{
     private:
@@ -253,3 +253,82 @@ int main(){
     return 0;
 
 }
+*/
+// PARAMETERIZED CONSTRUCTOR
+
+
+class employee{
+private:
+    int empid;
+    string name;
+    float basicSalary;
+    float hra;
+    float da;
+
+public:
+    employee(){
+        empid=0;
+        name="";
+        basicSalary=0;
+        hra=0;
+        da=0;
+
+    }
+
+    employee(int id, string n, float salary) {
+        empid=id;
+        name=n;
+        basicSalary=salary;
+        hra = basicSalary * 0.20;
+        da=basicSalary*0.10;
+    }   
+    float grossSalary(){
+        return basicSalary+hra+da;
+    }
+    void display(){
+        cout<<"EMPLOYEE ID:"<<empid<<endl;
+        cout<<"NAME:"<<name<<endl;
+        cout<<"BasicSalary"<<basicSalary<<endl;
+        cout << "\nHRA: " << hra<<endl;
+        cout << "\nDA: " << da<<endl;
+        cout << "\nGross Salary: " << grossSalary() << endl;
+    }
+};
+
+int main(){
+    int n,id;
+    string name;
+    float salary;
+    cout <<"NUMBER OF EMPLOYEE:"<<endl;
+    cin>>n;
+    if (n<=0||n>=100){
+        return 0;
+    }
+    employee e[100];
+    for(int i=0;i<n;i++){
+        cout<<"EMPLOYEE...."<<i+1<<endl;
+        cout<<"NAME:"<<endl;
+        cin>> name;
+        cout<<"EMPLOYEE ID"<<endl;
+        cin>>id;
+        cout<<"SALARY:"<<endl;
+        cin>>salary;
+        e[i] = employee(id, name, salary);
+    }
+    cout<<"____________________EMPLOYEE LIST WITH DETAILS____________________"<<endl;
+    for(int i=0;i<n;i++){
+       e[i].display();
+    }
+    int highest = 0;
+
+for (int i = 1; i < n; i++) {
+    if (e[i].grossSalary() > e[highest].grossSalary()) {
+        highest = i;
+    }
+}
+
+cout << "\nEmployee with highest gross salary:\n";
+e[highest].display();
+    return 0;
+}
+
